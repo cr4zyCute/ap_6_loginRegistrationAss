@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register</title>
+  <link rel="stylesheet" href="./css/registration.css">
+
+</head>
+<body>
+  <div class="register-container">
+    <!-- Left section -->
+    <form action="/auth/register" method="POST" enctype="multipart/form-data" style="display:flex; width:100%;">
+      <div class="form-left">
+        <label for="profileImage" class="profile-image-preview" id="imagePreview">
+          <img src="../public/images/default-previewprofile.png" 
+               alt="Profile Preview" 
+               id="previewImg">
+        </label>
+        <input type="file" id="profileImage" name="profileImage" accept="image/*" style="display: none;" onchange="previewImage(event)" required>
+        <input type="text" name="username" placeholder="Username" required>
+      </div>
+
+      <!-- Right section -->
+      <div class="form-right">
+        <div id="error-message"></div>
+        <input type="email" name="email" placeholder="Email" required> 
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Register</button>
+        <div class="login-link">
+          <a href="./login.html">Already have an account? Login here</a>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Error handling
+    const urlParams = new URLSearchParams(window.location.search); 
+    const error = urlParams.get('error'); 
+    const errorElement = document.getElementById('error-message'); 
+    if (error) { 
+      errorElement.textContent = error; 
+      errorElement.style.display = 'block'; 
+    }
+
+    // Image preview
+    function previewImage(event) {
+      const preview = document.getElementById('previewImg');
+      preview.src = URL.createObjectURL(event.target.files[0]);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="./css/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <div class="profile-header">
+            <img src="" alt="Profile Image" class="profile-image" id="profileImage">
+            <div class="profile-info">
+                <h1 id="welcomeMessage">Welcome!</h1>
+                <p id="emailText">Email: Loading...</p>
+            </div>
+        </div>
+        
+        <p>You have successfully logged in to your dashboard.</p>
+        
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+
+    <script>
+        // Fetch user data from server
+        async function loadUserData() {
+            try {
+                const response = await fetch('/auth/user-data');
+                const userData = await response.json();
+                
+                if (userData) {
+                    document.getElementById('welcomeMessage').textContent = `Welcome, ${userData.username}!`;
+                    document.getElementById('emailText').textContent = `Email: ${userData.email}`;
+                    
+                    const profileImage = document.getElementById('profileImage');
+                    profileImage.src = userData.profileImage 
+                        ? `/public/uploads/${userData.profileImage}` 
+                        : '/public/default-avatar.jpg';
+                        
+                    profileImage.onerror = function() {
+                        this.src = '/public/default-avatar.jpg';
+                    };
+                }
+            } catch (error) {
+                console.error('Error loading user data:', error);
+            }
+        }
+        
+        // Load data when page loads
+        document.addEventListener('DOMContentLoaded', loadUserData);
+    </script>
+</body>
+</html>

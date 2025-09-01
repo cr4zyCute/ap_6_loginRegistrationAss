@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="./css/loginstyle.css">
+</head>
+<body>
+    <div class="login-container">
+        <!-- Login Form Section -->
+        <div class="login-form-section">
+            <div class="logo">Ap 6</div>
+            
+            <h1>Sign In</h1>
+            <p class="subtitle">Welcome back! Please enter your details</p>
+
+            <!-- Error Message -->
+            <div id="error-message"></div>
+
+            <form action="/auth/login" method="POST">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="login-button">Sign In</button>
+            </form>
+
+            <div class="divider">OR</div>
+
+            <div class="signup-link">
+                Don't have an account? <a href="/register.html">Sign up</a>
+            </div>
+        </div>
+
+        <div class="login-welcome-section">
+            <div class="welcome-content">
+                <img src="../public/images/loginillustration.png" alt="Welcome Illustration">
+                <h2>Welcome to Our Assignment</h2>
+                <p>We are Group 4</p>
+            </div>
+        </div>
+
+</div>
+
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const errorElement = document.getElementById('error-message');
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const error = urlParams.get('error');
+        if (error) {
+            const decodeError = decodeURIComponent(error);
+            errorElement.textContent = decodeError;
+            errorElement.style.display = 'block';
+            
+            console.log("Error message displayed:", decodeError);
+
+            const newUrl = window.location.origin + window.location.pathname;
+            window.history.replaceState({}, document.title, newUrl);
+
+            setTimeout(() => {
+                errorElement.style.display = 'none';
+            }, 3000);
+        }
+        if (window.history.replaceState) {
+            window.history.replaceState(null, null, window.location.href);
+        }
+    });
+
+</script>
+</body>
+</html>
